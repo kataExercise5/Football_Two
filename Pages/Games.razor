@@ -24,12 +24,12 @@
     {
         @if (updateMode)
         {
-            <button class="btn btn-primary" style="margin-left:20px;" @onclick="SaveScores">Save</button>
-            <button class="btn btn-primary" style="margin-left:20px;" @onclick="CancelScores">Cancel</button>
+            <button class="btn btn-primary" style="margin-left:20px; margin-top:16px;" @onclick="SaveScores">Save</button>
+            <button class="btn btn-primary" style="margin-left:20px; margin-top:16px;" @onclick="CancelScores">Cancel</button>
         }
         else
         {
-            <button class="btn btn-primary" style="margin-left:20px;" @onclick="EditScores">Update Scores</button>
+            <button class="btn btn-primary" style="margin-left:20px; margin-top:16px;" @onclick="EditScores">Update Scores</button>
         }
     }
 
@@ -60,7 +60,10 @@
                     {
                         <tr>
                             <td>
-                                <button class="btn btn-primary" style="margin-left:20px;" @onclick="(() => ShowOdds(game.gameId))">Show Odds</button>
+                                <button
+                                    class="btn btn-primary" style="margin-left:20px; margin-right:20px;"
+                                    @onclick="(() => ShowOdds(game.gameId))">Show Odds
+                                </button>
                             </td>
                             <td>@game.gameId</td>
                             <td>@game.visitingTeamId</td>
