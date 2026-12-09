@@ -92,16 +92,31 @@
 
         head2headResults = new Dictionary<string, List<decimal>>();
         int idx = 0;
+        string currentBookieName = results[0].bookieName;
         while(idx < results.Length)
         {
-            List<decimal> winnings = new List<decimal>();
+            List<decimal> winnings = InitWinnings();
             head2headResults.Add(results[idx].bookieName, winnings);
-            for (int k = 0; k < 6; k++)
+            while (idx < results.Length && currentBookieName == results[idx].bookieName)
             {
-                winnings.Add(results[idx].winnings);
+                winnings[results[idx].titleIdx - 1] = results[idx].winnings;
                 idx++;
             }
+            if (idx < results.Length)
+            {
+                currentBookieName = results[idx].bookieName;
+            }
         }
+    }
+
+    private List<decimal> InitWinnings()
+    {
+        List<decimal> winnings = new List<decimal>();
+        for (int k = 0; k < 6; k++)
+        {
+            winnings.Add(0);
+        }
+        return winnings;
     }
 
 }

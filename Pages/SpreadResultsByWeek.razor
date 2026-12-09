@@ -35,7 +35,7 @@
 </div>
 
 <div style="margin-top:20px;">
-    @if (results != null)
+    @if (results != null && weeklyTotalsByTitle.Count > 0)
     {
         resultsIdx = 0;
         @for (titleIdx = 1; titleIdx < 5; titleIdx++)
@@ -50,6 +50,8 @@
                             {
                                 <th>Week @weekIdx.ToString()</th>
                             }
+
+                            <th>Total</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -62,8 +64,17 @@
                                     <td>@results[resultsIdx].winnings</td>
                                     resultsIdx++;
                                 }
+
+                                <td>@weeklyTotalsByBookie[titleIdx][results[resultsIdx - 1].bookieName]</td>
                             </tr>
                         }
+                        <tr>
+                            <td>Totals</td>
+                            @for (int weekIdx = scheduleYearWeekStart.week; weekIdx <= scheduleYearWeekEnd.week; weekIdx++)
+                            {
+                                <td>@weeklyTotalsByTitle[titleIdx][weekIdx]</td>
+                            }
+                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -85,6 +96,12 @@
 
     private string[] titles = new string[4] { "Home Team Favored", "Visiting Team Favored", "Home Team Underdog", "Visiting Team Underdog" };
 
+    Dictionary<int, Dictionary<int, decimal>> weeklyTotalsByTitle = new Dictionary<int, Dictionary<int, decimal>>();
+    Dictionary<int, decimal>? weeklyTotals;
+
+    Dictionary<int, Dictionary<string, decimal>> weeklyTotalsByBookie = new Dictionary<int, Dictionary<string, decimal>>();
+    Dictionary<string, decimal>? bookieTotals;
+
     protected override async Task OnInitializedAsync()
     {
     }
@@ -98,18 +115,63 @@
         }
         results = await dataAccess.SpreadResultsByWeek(scheduleYearWeekStart, scheduleYearWeekEnd.week, spread);
 
-        // spreadResults = new Dictionary<string, List<decimal>>();
-        // int idx = 0;
-        // while (idx < results.Length)
-        // {
-        //     List<decimal> winnings = new List<decimal>();
-        //     spreadResults.Add(results[idx].bookieName, winnings);
-        //     for (int k = 0; k < 4; k++)
-        //     {
-        //         winnings.Add(results[idx].winnings);
-        //         idx++;
-        //     }
-        // }
+        Calculate();
     }
 
+    private void Calculate()
+    {
+        try
+        {
+            int idx = 0;
+            int currentTitleIdx = results[idx].titleIdx;
+            weeklyTotalsByTitle = new Dictionary<int, Dictionary<int, decimal>>();
+            weeklyTotalsByBookie = new Dictionary<int, Dictionary<string, decimal>>();
+
+            InitTotals();
+
+            while (idx < results.Length)
+            {
+                if (results[idx].titleIdx > currentTitleIdx)
+                {
+                    weeklyTotalsByTitle.Add(currentTitleIdx, weeklyTotals);
+                    weeklyTotalsByBookie.Add(currentTitleIdx, bookieTotals);
+                    currentTitleIdx = results[idx].titleIdx;
+
+                    InitTotals();
+                }
+
+                weeklyTotals[results[idx].scheduleWeek] = weeklyTotals[results[idx].scheduleWeek] + results[idx].winnings;
+                bookieTotals[results[idx].bookieName] = bookieTotals[results[idx].bookieName] + results[idx].winnings;
+
+                idx++;
+            }
+            weeklyTotalsByTitle.Add(currentTitleIdx, weeklyTotals);
+            weeklyTotalsByBookie.Add(currentTitleIdx, bookieTotals);
+        }
+        catch (Exception x)
+        {
+
+            throw;
+        }
+    }
+
+    private void InitTotals()
+    {
+        weeklyTotals = new Dictionary<int, decimal>();
+        for (int i = scheduleYearWeekStart.week; i <= scheduleYearWeekEnd.week; i++)
+        {
+            weeklyTotals.Add(i, 0);
+        }
+
+        bookieTotals = new Dictionary<string, decimal>();
+        int bookieIdx = 0;
+        while (results[bookieIdx].titleIdx == 1)
+        {
+            if (results[bookieIdx].scheduleWeek == scheduleYearWeekStart.week)
+            {
+                bookieTotals.Add(results[bookieIdx].bookieName, 0);
+            }
+            bookieIdx++;
+        }
+    }
 }
