@@ -36,6 +36,8 @@
                 <thead>
                     <tr>
                         <th>Book Maker</th>
+                        <th>Home Team</th>
+                        <th>Visiting Team</th>
                         <th>Home Team Favored</th>
                         <th>Visiting Team Favored</th>
                         <th>Home Team Underdog</th>
@@ -88,7 +90,7 @@
         {
             List<decimal> winnings = new List<decimal>();
             spreadResults.Add(results[idx].bookieName, winnings);
-            for (int k = 0; k < 4; k++)
+            for (int k = 0; k < 6; k++)
             {
                 winnings.Add(results[idx].winnings);
                 idx++;
