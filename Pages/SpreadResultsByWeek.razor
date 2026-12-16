@@ -5,6 +5,7 @@
 @using Football_Two.Models
 
 @inject AnalyzeDataService dataAccess
+@inject CommonStuff common
 
 <h3>Spread Results By Week</h3>
 
@@ -41,7 +42,7 @@
         @for (titleIdx = 1; titleIdx < 7; titleIdx++)
         {
             <div class="tableFixHead" style="margin-top:20px;">
-                <h5 style="margin-bottom:5px;">@titles[titleIdx-1]</h5>
+                <h5 style="margin-bottom:5px;">@CommonStuff.titles[titleIdx-1]</h5>
                 <table>
                     <thead>
                         <tr>
@@ -93,8 +94,6 @@
     private decimal spread;
     private int titleIdx;
     private int resultsIdx;
-
-    private string[] titles = new string[6] { "Home Team", "Visiting Team", "Home Team Favored", "Visiting Team Favored", "Home Team Underdog", "Visiting Team Underdog" };
 
     Dictionary<int, Dictionary<int, decimal>> weeklyTotalsByTitle = new Dictionary<int, Dictionary<int, decimal>>();
     Dictionary<int, decimal>? weeklyTotals;

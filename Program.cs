@@ -12,6 +12,7 @@ builder.Services.AddSingleton<GetOdds>();
 builder.Services.AddSingleton<DataAccess>();
 builder.Services.AddSingleton<OddsDataService>();
 builder.Services.AddSingleton<AnalyzeDataService>();
+builder.Services.AddSingleton<CommonStuff>();
 
 var app = builder.Build();
 

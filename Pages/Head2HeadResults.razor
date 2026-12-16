@@ -6,6 +6,7 @@
 
 @inject AnalyzeDataService dataAccess
 @inject NavigationManager navMgr
+@inject CommonStuff common
 
 <h3>Head2HeadResults <span><label style="color:red;">@status</label></span></h3>
 
@@ -34,12 +35,10 @@
                 <thead>
                     <tr>
                         <th>Book Maker</th>
-                        <th>Home Team</th>
-                        <th>Visiting Team</th>
-                        <th>Home Team Favored</th>
-                        <th>Visiting Team Favored</th>
-                        <th>Home Team Underdog</th>
-                        <th>Visiting Team Underdog</th>
+                        @for (int i = 0; i < 6; i++)
+                        {
+                            <th>@CommonStuff.titles[i]</th>
+                        }
                     </tr>
                 </thead>
                 <tbody>
