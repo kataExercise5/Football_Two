@@ -98,7 +98,7 @@
             head2headResults.Add(results[idx].bookieName, winnings);
             while (idx < results.Length && currentBookieName == results[idx].bookieName)
             {
-                winnings[results[idx].titleIdx - 1] = results[idx].winnings;
+                winnings[results[idx].titleIdx] = results[idx].winnings;
                 idx++;
             }
             if (idx < results.Length)

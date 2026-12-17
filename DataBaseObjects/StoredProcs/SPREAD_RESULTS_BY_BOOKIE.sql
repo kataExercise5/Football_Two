@@ -7,7 +7,7 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	select 'Home team' AS title, 1 as titleIdx, b.bookieTitle as bookMaker, sum(result) AS result 
+	select 'Home team' AS title, 0 as titleIdx, b.bookieTitle as bookMaker, sum(result) AS result 
 	from LinesByTeam lines
 		join Games g on g.gameId = lines.gameId
 		join BookMakers b on b.bookMakerId = lines.bookMakerId
@@ -18,7 +18,7 @@ BEGIN
 
 	UNION
 	
-	select 'Visiting team' AS title, 2 as titleIdx, b.bookieTitle as bookMaker, sum(result) AS result
+	select 'Visiting team' AS title, 1 as titleIdx, b.bookieTitle as bookMaker, sum(result) AS result
 	from LinesByTeam lines
 		join Games g on g.gameId = lines.gameId
 		join BookMakers b on b.bookMakerId = lines.bookMakerId
@@ -30,7 +30,7 @@ BEGIN
 
 	UNION
 
-	select 'Home team favored' AS title, 3 as titleIdx, b.bookieTitle as bookMaker, sum(result) AS result 
+	select 'Home team favored' AS title, 2 as titleIdx, b.bookieTitle as bookMaker, sum(result) AS result 
 	from LinesByTeam lines
 		join Games g on g.gameId = lines.gameId
 		join BookMakers b on b.bookMakerId = lines.bookMakerId
@@ -54,7 +54,7 @@ BEGIN
 
 	UNION
 
-	select 'Home team underdog' AS title, 5 as titleIdx, b.bookieTitle as bookMaker, sum(result) AS result
+	select 'Home team underdog' AS title, 4 as titleIdx, b.bookieTitle as bookMaker, sum(result) AS result
 	from LinesByTeam lines
 		join Games g on g.gameId = lines.gameId
 		join BookMakers b on b.bookMakerId = lines.bookMakerId
@@ -66,7 +66,7 @@ BEGIN
 
 	UNION
 	
-	select 'Visiting team underdog' AS title, 6 as titleIdx, b.bookieTitle as bookMaker, sum(result) AS result
+	select 'Visiting team underdog' AS title, 5 as titleIdx, b.bookieTitle as bookMaker, sum(result) AS result
 	from LinesByTeam lines
 		join Games g on g.gameId = lines.gameId
 		join BookMakers b on b.bookMakerId = lines.bookMakerId

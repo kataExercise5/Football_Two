@@ -39,10 +39,10 @@
     @if (results != null && weeklyTotalsByTitle.Count > 0)
     {
         resultsIdx = 0;
-        @for (titleIdx = 1; titleIdx < 7; titleIdx++)
+        @for (titleIdx = 0; titleIdx < 6; titleIdx++)
         {
             <div class="tableFixHead" style="margin-top:20px;">
-                <h5 style="margin-bottom:5px;">@CommonStuff.titles[titleIdx-1]</h5>
+                <h5 style="margin-bottom:5px;">@CommonStuff.titles[titleIdx]</h5>
                 <table>
                     <thead>
                         <tr>
@@ -122,7 +122,7 @@
         try
         {
             int idx = 0;
-            int currentTitleIdx = results[idx].titleIdx;
+            int currentTitleIdx = results[0].titleIdx;
             weeklyTotalsByTitle = new Dictionary<int, Dictionary<int, decimal>>();
             weeklyTotalsByBookie = new Dictionary<int, Dictionary<string, decimal>>();
 
@@ -164,7 +164,7 @@
 
         bookieTotals = new Dictionary<string, decimal>();
         int bookieIdx = 0;
-        while (results[bookieIdx].titleIdx == 1)
+        while (results[bookieIdx].titleIdx == 0)
         {
             if (results[bookieIdx].scheduleWeek == scheduleYearWeekStart.week)
             {

@@ -7,7 +7,7 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-select 'H2H Home team' as title, 1 as titleIdx, b.bookieTitle as bookieName, sum(result) AS result
+select 'H2H Home team' as title, 0 as titleIdx, b.bookieTitle as bookieName, sum(result) AS result
 from LinesByTeam lines
 join Games g on g.gameId = lines.gameId
 join BookMakers b on b.bookMakerId = lines.bookMakerId
@@ -18,7 +18,7 @@ group by b.bookieTitle
 
 UNION
 
-select 'H2H Visiting team' as title, 2 as titleIdx, b.bookieTitle as bookieName, sum(result) as result
+select 'H2H Visiting team' as title, 1 as titleIdx, b.bookieTitle as bookieName, sum(result) as result
 from LinesByTeam lines
 join Games g on g.gameId = lines.gameId
 join BookMakers b on b.bookMakerId = lines.bookMakerId
@@ -29,7 +29,7 @@ group by b.bookieTitle
 
 UNION
 
-select 'H2H Home team favored' as title, 3 as titleIdx, b.bookieTitle as bookieName, sum(result) as result
+select 'H2H Home team favored' as title, 2 as titleIdx, b.bookieTitle as bookieName, sum(result) as result
 from LinesByTeam lines
 join Games g on g.gameId = lines.gameId
 join BookMakers b on b.bookMakerId = lines.bookMakerId
@@ -41,7 +41,7 @@ group by b.bookieTitle
 
 UNION
 
-select 'H2H Visiting team favored' as title, 4 as titleIdx, b.bookieTitle as bookieName, sum(result) as result
+select 'H2H Visiting team favored' as title, 3 as titleIdx, b.bookieTitle as bookieName, sum(result) as result
 from LinesByTeam lines
 join Games g on g.gameId = lines.gameId
 join BookMakers b on b.bookMakerId = lines.bookMakerId
@@ -53,7 +53,7 @@ group by b.bookieTitle
 
 UNION
 
-select 'H2H Home team underdog' as title, 5 as titleIdx, b.bookieTitle as bookieName, sum(result) as result
+select 'H2H Home team underdog' as title, 4 as titleIdx, b.bookieTitle as bookieName, sum(result) as result
 from LinesByTeam lines
 join Games g on g.gameId = lines.gameId
 join BookMakers b on b.bookMakerId = lines.bookMakerId
@@ -65,7 +65,7 @@ group by b.bookieTitle
 
 UNION
 
-select 'H2H Visiting team underdog' as title, 6 as titleIdx, b.bookieTitle as bookieName, sum(result) as result
+select 'H2H Visiting team underdog' as title, 5 as titleIdx, b.bookieTitle as bookieName, sum(result) as result
 from LinesByTeam lines
 join Games g on g.gameId = lines.gameId
 join BookMakers b on b.bookMakerId = lines.bookMakerId

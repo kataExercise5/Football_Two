@@ -16,7 +16,7 @@ AS BEGIN
 	WITH RESULTS_FUN 
 	(title, titleIdx, bookMakerId, resultAmt)
 	AS (
-		select 'Home team' AS title, 1 as titleIdx, lines.bookMakerId as bookMakerId, sum(result) AS resultAmt
+		select 'Home team' AS title, 0 as titleIdx, lines.bookMakerId as bookMakerId, sum(result) AS resultAmt
 		from LinesByTeam lines
 			join Games g on g.gameId = lines.gameId
 		where lines.teamId = g.homeTeam and lines.betType = 'spreads'
@@ -33,7 +33,7 @@ AS BEGIN
 		
 		UNION
 	
-		select 'Visiting team' AS title, 2 as titleIdx, lines.bookMakerId, sum(result) AS resultAmt
+		select 'Visiting team' AS title, 1 as titleIdx, lines.bookMakerId, sum(result) AS resultAmt
 		from LinesByTeam lines
 			join Games g on g.gameId = lines.gameId
 		where lines.teamId = g.visitingTeam and lines.betType = 'spreads'
@@ -50,7 +50,7 @@ AS BEGIN
 
 	UNION
 
-		select 'Home team favored' AS title, 3 as titleIdx, lines.bookMakerId as bookMakerId, sum(result) AS resultAmt
+		select 'Home team favored' AS title, 2 as titleIdx, lines.bookMakerId as bookMakerId, sum(result) AS resultAmt
 		from LinesByTeam lines
 			join Games g on g.gameId = lines.gameId
 		where lines.teamId = g.homeTeam and lines.betType = 'spreads'
@@ -68,7 +68,7 @@ AS BEGIN
 		
 		UNION
 	
-		select 'Visiting team favored' AS title, 4 as titleIdx, lines.bookMakerId, sum(result) AS resultAmt
+		select 'Visiting team favored' AS title, 3 as titleIdx, lines.bookMakerId, sum(result) AS resultAmt
 		from LinesByTeam lines
 			join Games g on g.gameId = lines.gameId
 		where lines.teamId = g.visitingTeam and lines.betType = 'spreads'
@@ -86,7 +86,7 @@ AS BEGIN
 
 	UNION
 
-	select 'Home team underdog' AS title, 5 as titleIdx, lines.bookMakerId, sum(result) AS resultAmt
+	select 'Home team underdog' AS title, 4 as titleIdx, lines.bookMakerId, sum(result) AS resultAmt
 	from LinesByTeam lines
 		join Games g on g.gameId = lines.gameId
 		where lines.teamId = g.homeTeam and lines.betType = 'spreads'
@@ -104,7 +104,7 @@ AS BEGIN
 
 	UNION
 	
-	select 'Visiting team underdog' AS title, 6 as titleIdx, lines.bookMakerId, sum(result) AS resultAmt
+	select 'Visiting team underdog' AS title, 5 as titleIdx, lines.bookMakerId, sum(result) AS resultAmt
 	from LinesByTeam lines
 		join Games g on g.gameId = lines.gameId
 		where lines.teamId = g.visitingTeam and lines.betType = 'spreads'
