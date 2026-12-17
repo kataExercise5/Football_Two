@@ -155,22 +155,25 @@
     }
 
     private void InitTotals()
-    {
+    {   
         weeklyTotals = new Dictionary<int, decimal>();
         for (int i = scheduleYearWeekStart.week; i <= scheduleYearWeekEnd.week; i++)
         {
             weeklyTotals.Add(i, 0);
         }
 
-        bookieTotals = new Dictionary<string, decimal>();
-        int bookieIdx = 0;
-        while (results[bookieIdx].titleIdx == 0)
+
+        List<string> allBookies = new List<string>();
+        foreach (Result r in results)
         {
-            if (results[bookieIdx].scheduleWeek == scheduleYearWeekStart.week)
-            {
-                bookieTotals.Add(results[bookieIdx].bookieName, 0);
-            }
-            bookieIdx++;
+            allBookies.Add(r.bookieName);
+        }
+        var distinctBookies = allBookies.Distinct().ToList();
+        
+        bookieTotals = new Dictionary<string, decimal>();
+        foreach (string bookie in distinctBookies)
+        {
+            bookieTotals.Add(bookie, 0);
         }
     }
 }
