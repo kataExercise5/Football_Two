@@ -10,7 +10,7 @@ namespace Football_Two.Services
 
         private List<OddLine> lines = new List<OddLine>(); 
 
-        public Task<int> UpdateResults(OddLine[] oddsLines)
+        public Task<int> UpdateResults(List<OddLine> oddsLines)
         {
             lines = oddsLines.ToList<OddLine>();
 

@@ -324,7 +324,7 @@ namespace Football_Two.Services
             return Task.FromResult(scheduleWeeks.ToArray());
         }
 
-        public Task<OddLine[]> OddsQueryByGame(int gameId, DateTime datePublished, int teamId = 0, int bookMakerId=0, string betType="")
+        public Task<List<OddLine>> OddsQueryByGame(int gameId)
         {
             List<OddLine> oddsLines = new List<OddLine>();
             try
@@ -334,10 +334,6 @@ namespace Football_Two.Services
                     SqlCommand cmd = new SqlCommand("ODDS_QUERY_BY_GAME", conn);
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.AddWithValue("@gameId", gameId);
-                    cmd.Parameters.AddWithValue("@teamId", teamId);
-                    cmd.Parameters.AddWithValue("@bookMakerId", bookMakerId);
-                    cmd.Parameters.AddWithValue("@datePublished", datePublished);
-                    cmd.Parameters.AddWithValue("@betType", betType);
 
                     conn.Open();
 
@@ -373,7 +369,7 @@ namespace Football_Two.Services
             {
                 throw;
             }
-            return Task.FromResult(oddsLines.ToArray());
+            return Task.FromResult(oddsLines);
         }
     }
 }

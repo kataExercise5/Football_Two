@@ -17,10 +17,6 @@ from games g
 	join teams t on t.teamId = lines.teamId
 	JOIN BookMakers B ON B.bookMakerId = lines.bookMakerId
 where g.gameId = @gameId
-	and ((@teamId > 0 and lines.teamId = @teamId ) OR (@teamId = 0))
-	and ((@bookMakerId > 0 and lines.bookMakerId = @bookMakerId ) OR (@bookMakerId = 0))
-	and ((@datePublished > '1900-01-01' and lines.datePublished = @datePublished ) OR (@datePublished = '1900-01-01'))
-	and ((@betType > '' and lines.betType = @betType ) OR (@betType = ''))
 order by lines.teamId, lines.bookMakerId, lines.betType, lines.datePublished
 
 END

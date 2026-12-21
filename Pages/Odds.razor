@@ -58,20 +58,20 @@
             <div class="table-container">
                 <table>
                     <tbody>
-                        @foreach (var line in oddsLines)
+                        @foreach (var line in filteredOddsLines)
                         {
                             <tr>
                                 <td style="width:20%">
-                                    <button @onclick="@(() => {teamIdFilter = line.teamId; teamNameFilter = line.teamName;})"> @line.teamName</button>
+                                    <button @onclick="@(() => FilterTeam(line.teamId))"> @line.teamName</button>
                                 </td>
                                 <td style="width:20%">
-                                    <button @onclick="@(() => {bookMakerIdFilter = line.bookMakerId; bookMakerNameFilter = line.bookMakerTitle;})"> @line.bookMakerTitle</button>
+                                    <button @onclick="@(() => FilterBookMaker(line.bookMakerId))"> @line.bookMakerTitle</button>
                                 </td>
                                 <td style="width:20%">
-                                    <button @onclick="@(() => datePublishedFilter = line.datePublished)"> @line.datePublished.ToShortDateString()</button>
+                                    <button @onclick="@(() => FilterPublishedDate(line.datePublished))"> @line.datePublished.ToShortDateString()</button>
                                 </td>
                                 <td style="width:12%">
-                                    <button @onclick="@(() => betTypeFilter = line.betType)"> @line.betType</button>
+                                    <button @onclick="@(() => FilterBetType(line.betType))"> @line.betType</button>
                                 </td>
                                 <td style="width:10%">@line.price</td>
                                 <td style="width:10%">@line.spread</td>
@@ -94,31 +94,9 @@
         <div>
         
             <div style="margin-top:15px; text-align:center;">
-                <button class="btn btn-primary" @onclick="ApplyFilters">Apply Filters</button>
-                <button class="btn btn-primary" @onclick="RemoveFilters" style="margin-left:10px;">Remove Filters</button>
+                <button class="btn btn-primary" @onclick="InitFilteredOdds" style="margin-left:10px;">Remove Filters</button>
             </div>
 
-            <div style="margin-top:15px; text-align:center;">
-                <div style="margin-top:10px;">
-                    <label>Team:</label>
-                    <label>@teamNameFilter</label>
-                </div>
-                <div style="margin-top:10px;">
-                    <label>Book Maker:</label>
-                    <label>@bookMakerNameFilter</label>
-                </div>
-                <div style="margin-top:10px;">
-                    <label>Date Published:</label>
-                    @if (datePublishedFilter != doNotUsePublishedDate)
-                    {
-                        <label>@datePublishedFilter.ToShortDateString()</label>
-                    }
-                </div>
-                <div style="margin-top:10px;">
-                    <label>Bet Type:</label>
-                    <label>@betTypeFilter</label>
-                </div>
-            </div>
 
             <div style="margin-top:25px; margin-left:12px; margin-right:12px; text-align:center;">
                 <button class="btn btn-primary" @onclick="UpdateResults">Update Results</button>
@@ -143,17 +121,9 @@
     private int gameId;
     private DateTime doNotUsePublishedDate;
 
-    private OddLine[] oddsLines;
+    private List<OddLine> oddsLines;
+    private List<OddLine> filteredOddsLines;
 
-    private int teamIdFilter;
-    private string teamNameFilter = string.Empty;
-    private int bookMakerIdFilter;
-    private string bookMakerNameFilter = string.Empty;
-    private DateTime datePublishedFilter;
-    private string betTypeFilter = string.Empty;
-
-    private string buttonSelected = "btnSelected";
-    private string buttonNotSelected = "";
 
     protected override async Task OnInitializedAsync()
     {
@@ -161,7 +131,7 @@
         if (int.TryParse(gameIdStr, out gameId))
         {
             PopulateGameAndOdds();
-            InitFilterValues();
+            InitFilteredOdds();
         }
         else
         {
@@ -169,32 +139,21 @@
         }
     }
 
-    private void InitFilterValues()
-    {
-        teamIdFilter = 0;
-        teamNameFilter = string.Empty;
-        bookMakerIdFilter = 0;
-        bookMakerNameFilter = string.Empty;
-        datePublishedFilter = doNotUsePublishedDate;
-        betTypeFilter = string.Empty;
-    }
-
     private async void PopulateGameAndOdds()
     {
         game = await dataAccess.GameQueryById(gameId);
 
-        oddsLines = await dataAccess.OddsQueryByGame(gameId, doNotUsePublishedDate);
+        oddsLines = await dataAccess.OddsQueryByGame(gameId);
+
     }
 
-    private async void ApplyFilters()
+    private void InitFilteredOdds()
     {
-        oddsLines = await dataAccess.OddsQueryByGame(gameId, datePublishedFilter, teamIdFilter, bookMakerIdFilter, betTypeFilter);
-    }
-
-    private async void RemoveFilters()
-    {
-        InitFilterValues();
-        oddsLines = await dataAccess.OddsQueryByGame(gameId, datePublishedFilter, teamIdFilter, bookMakerIdFilter, betTypeFilter);
+        filteredOddsLines = new List<OddLine>();
+        foreach (OddLine o in oddsLines)
+        {
+            filteredOddsLines.Add(o);
+        }
     }
 
     private async void UpdateResults()
@@ -206,5 +165,25 @@
     {
         string url = "/games/" + game.scheduleYear.ToString() + "/" + game.scheduleWeek.ToString();
         navMgr.NavigateTo(url);
+    }
+
+    private void FilterTeam(int teamId)
+    {
+        filteredOddsLines = filteredOddsLines.Where(o => o.teamId == teamId).Select(o => o).ToList();
+    }
+
+    private void FilterBookMaker(int bookie)
+    {
+        filteredOddsLines = filteredOddsLines.Where(o => o.bookMakerId == bookie).Select(o => o).ToList();
+    }
+
+    private void FilterBetType(string betType)
+    {
+        filteredOddsLines = filteredOddsLines.Where(o => o.betType == betType).Select(o => o).ToList();
+    }
+
+    private void FilterPublishedDate(DateTime pubDt)
+    {
+        filteredOddsLines = filteredOddsLines.Where(o => o.datePublished == pubDt).Select(o => o).ToList();
     }
 }
