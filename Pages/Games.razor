@@ -6,6 +6,7 @@
 
 @inject DataAccess dataAccess
 @inject NavigationManager navMgr
+@inject CommonStuff common
 
 <h5>Games</h5>
 
@@ -49,6 +50,7 @@
                         <th>Visiting Team</th>
                         <th>Hid</th>
                         <th>Home Team</th>
+                        <th>Day</th>
                         <th>Date</th>
                         <th>Visitor Score</th>
                         <th>Home Score</th>
@@ -70,6 +72,7 @@
                             <td>@game.visitingTeamName</td>
                             <td>@game.homeTeamId</td>
                             <td>@game.homeTeamName</td>
+                            <td>@CommonStuff.dayOfWeek[@game.dayOfWeekPlayed]</td>
                             <td>@game.datePlayed</td>
                             <td>
                                 @if (updateMode)
