@@ -371,5 +371,53 @@ namespace Football_Two.Services
             }
             return Task.FromResult(oddsLines);
         }
+
+        public List<OddLine> OddsQueryByWeek(int scheduleWeek)
+        {
+            List<OddLine> oddsLines = new List<OddLine>();
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(localHostConnStr))
+                {
+                    SqlCommand cmd = new SqlCommand("ODDS_QUERY_BY_WEEK", conn);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@scheduleWeek", scheduleWeek);
+
+                    conn.Open();
+
+                    SqlDataReader rdr = cmd.ExecuteReader();
+
+                    while (rdr.Read())
+                    {
+                        OddLine oddLine = new OddLine();
+                        oddLine.gameId = rdr.GetInt32("gameId");
+                        oddLine.linesByTeamId = rdr.GetInt32("linesByTeamId");
+                        oddLine.teamId = rdr.GetInt32("teamId");
+                        oddLine.teamName = rdr.GetString("teamName");
+                        oddLine.bookMakerId = rdr.GetInt32("bookMakerId");
+                        oddLine.bookMakerTitle = rdr.GetString("bookieTitle");
+                        oddLine.datePublished = (rdr.GetDateTime("datePublished")).Date;
+                        oddLine.price = rdr.GetInt16("price");
+                        oddLine.spread = rdr.GetDecimal("spread");
+                        oddLine.betType = rdr.GetString("betType");
+                        oddLine.homeTeamId = rdr.GetInt32("homeTeam");
+                        oddLine.homeTeamScore = rdr.GetInt16("homeScore");
+                        oddLine.visitingTeamId = rdr.GetInt32("visitingTeam");
+                        oddLine.visitingTeamScore = rdr.GetInt16("visitorScore");
+                        oddLine.result = rdr.GetDecimal("result");
+
+                        oddsLines.Add(oddLine);
+                    }
+
+                    rdr.Close();
+                    conn.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
+            return oddsLines;
+        }
     }
 }

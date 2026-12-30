@@ -5,6 +5,7 @@
 @using Football_Two.Models
 
 @inject DataAccess dataAccess
+@inject OddsDataService oddsService
 @inject NavigationManager navMgr
 @inject CommonStuff common
 
@@ -31,7 +32,9 @@
         else
         {
             <button class="btn btn-primary" style="margin-left:20px; margin-top:16px;" @onclick="EditScores">Update Scores</button>
+            <button class="btn btn-primary" style="margin-left:20px; margin-top:16px;" @onclick="UpdateResults">Update Results</button>
         }
+        
     }
 
     
@@ -161,5 +164,10 @@
     {
         string url = "/odds/" + selectedGameId.ToString();
         navMgr.NavigateTo(url);
+    }
+
+    private async void UpdateResults()
+    {
+        int rc = await oddsService.UpdateResultsByWeek(scheduleYearWeek.week);
     }
 }

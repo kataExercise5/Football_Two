@@ -10,7 +10,9 @@ namespace Football_Two.Services
 
         private List<OddLine> lines = new List<OddLine>(); 
 
-        public Task<int> UpdateResults(List<OddLine> oddsLines)
+        private DataAccess dataAccess = new DataAccess();
+
+        public Task<int> UpdateResultsByGame(List<OddLine> oddsLines)
         {
             lines = oddsLines.ToList<OddLine>();
 
@@ -20,6 +22,20 @@ namespace Football_Two.Services
             }
 
             //UpdateResultsData();
+            UpdateResultsDataByLine();
+
+            return Task.FromResult(0);
+        }
+
+        public Task<int> UpdateResultsByWeek(int week)
+        {
+            lines = dataAccess.OddsQueryByWeek(week);
+            
+            foreach (OddLine line in lines)
+            {
+                CalculateResult(line);
+            }
+
             UpdateResultsDataByLine();
 
             return Task.FromResult(0);
